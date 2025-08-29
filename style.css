@@ -1,0 +1,64 @@
+/* Stile Generale */
+body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background-color: #0c0c1e;
+    font-family: 'Roboto', sans-serif; color: #f0f0f0;
+}
+.hidden { display: none !important; }
+
+/* NUOVO: Stili per la Pagina Iniziale */
+#welcome-screen {
+    display: flex; justify-content: center; align-items: center;
+    width: 100%; height: 100%; text-align: center;
+    background: radial-gradient(circle at 50% 50%, rgba(45, 50, 80, 0.7) 0%, #0c0c1e 70%);
+    transition: opacity 1s ease-out;
+}
+#welcome-screen .content { max-width: 600px; padding: 20px; }
+#welcome-screen h1 {
+    font-family: 'Cinzel', serif; font-size: 4em; font-weight: 700;
+    color: #ffd700; text-shadow: 0 0 10px #ffd700, 0 0 20px #ffae00;
+    margin-bottom: 30px;
+}
+#welcome-screen .instructions { text-align: left; margin-bottom: 40px; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 10px; }
+#welcome-screen h2 { font-family: 'Cinzel', serif; text-align: center; margin-top: 0; }
+#welcome-screen ul { list-style: none; padding-left: 0; }
+#welcome-screen li { margin-bottom: 10px; line-height: 1.5; }
+#start-button {
+    font-family: 'Cinzel', serif; font-size: 1.5em; padding: 15px 30px;
+    border: 2px solid #ffd700; background-color: transparent; color: #ffd700;
+    cursor: pointer; border-radius: 5px; transition: all 0.3s ease;
+}
+#start-button:hover { background-color: #ffd700; color: #0c0c1e; box-shadow: 0 0 20px #ffd700; }
+
+/* Schermata Principale dell'App */
+#app-screen { position: relative; width: 100%; height: 100%; background-color: #000; opacity: 0; transition: opacity 1s ease-in; }
+#main-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+#guideCanvas {
+    position: absolute; bottom: 10px; left: 10px;
+    width: 160px; height: 90px;
+    border: 2px solid rgba(255, 215, 0, 0.5); border-radius: 8px;
+    z-index: 15; transform: scaleX(-1);
+}
+
+/* Stili Menu */
+.menu {
+    position: absolute; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px);
+    border-radius: 10px; padding: 10px; z-index: 10; font-family: 'Cinzel', serif;
+}
+.menu p { margin: 0 0 10px 0; text-align: center; font-weight: bold; color: #ffd700; }
+#top-menu { top: 10px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 15px; }
+.side-menu { top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; width: 100px; }
+#left-menu { left: 10px; }
+#right-menu { right: 10px; }
+
+/* Stili Selettori */
+.selector { display: flex; justify-content: center; align-items: center; gap: 10px; }
+.side-menu .selector { flex-direction: column; }
+.selector-item {
+    width: 60px; height: 60px; border: 3px solid #666;
+    border-radius: 8px; cursor: pointer; transition: all 0.2s ease;
+    background-size: contain; background-position: center; background-repeat: no-repeat;
+    background-color: rgba(51, 51, 51, 0.5);
+}
+.selector-item:hover { border-color: #fff; transform: scale(1.1); }
+.selector-item.active { border-color: #ffd700; box-shadow: 0 0 15px #ffd700; transform: scale(1.1); }
